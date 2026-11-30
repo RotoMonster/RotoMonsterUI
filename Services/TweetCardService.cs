@@ -153,7 +153,7 @@ namespace RotoMonsterUI
             string level;
             NewsLevel parsedLevel;
             if (params_.TryGetValue("tweetlevel_" + tweetId, out level) &&
-                System.Enum.TryParse<NewsLevel>(level, true, out parsedLevel))
+                NewsLevelParser.TryParse(level, out parsedLevel))
             {
                 result.NewsLevel = parsedLevel;
             }

@@ -108,7 +108,7 @@ namespace RotoMonsterUI
 
             result.IsUnofficial = params_.ContainsKey($"unofficial_{newsId}");
 
-            if (params_.TryGetValue($"level_{newsId}", out var level) && System.Enum.TryParse<NewsLevel>(level, true, out var parsedLevel))
+            if (params_.TryGetValue($"level_{newsId}", out var level) && NewsLevelParser.TryParse(level, out var parsedLevel))
                 result.NewsLevel = parsedLevel;
 
             var tagPrefix = $"newstag_{newsId}_";
