@@ -9472,3 +9472,14 @@ a.display-username-link:hover .display-username { text-decoration: underline; }
 
 .card-age-barred { position: relative; }
 .card-age-bar { position: absolute; left: 0; top: 0; height: 4px; background: var(--card-age-bar-color, #ffff00); border-top-left-radius: inherit; z-index: 3; pointer-events: none; }
+
+.game-bar { display: flex; gap: 3px; margin: 8px 0 4px; }
+.game-bar .bm-tooltip-host { flex: 1 1 0; min-width: 0; display: flex; }
+.game-bar .bm-tooltip-wrap { flex: 1 1 0; min-width: 0; display: flex; }
+.game-bar .bm-tooltip-trigger { flex: 1 1 0; min-width: 0; display: flex; }
+.game-bar-cell { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 2px; border: 1px solid #3a4560; border-radius: 6px; background: #1b2336; color: #e6ebf5; font-size: .7rem; line-height: 1.15; white-space: nowrap; cursor: pointer; }
+.game-bar-dow { font-weight: 700; }
+.game-bar-opp { font-weight: 600; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.game-bar-cell--empty { color: #7d889c; background: #161d2c; }
+.game-bar-cell--finished { background: #1f4459; border-color: #2f6683; }
+.game-bar-cell--current { background: #5c5112; border-color: #d4b81c; border-width: 2px; color: #fff7c2; }

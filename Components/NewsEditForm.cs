@@ -99,6 +99,9 @@ namespace RotoMonsterUI
                 InitialValue = _input.NewsDetails ?? ""
             }).Render());
 
+            if (_input.GameBar != null && _input.GameBar.Days.Count > 0)
+                form.Append(new GameBar(_input.GameBar).RenderTag());
+
             // Tag checkboxes
             var appliedIds = new HashSet<int>(_input.NewsTags != null
                 ? _input.NewsTags.Select(t => t.Id)

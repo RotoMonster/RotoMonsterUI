@@ -193,6 +193,9 @@ namespace RotoMonsterUI
             bool hasCounts = _input.UserOwnCount.HasValue || _input.UserFreeAgentCount.HasValue;
             bool hasActions = _input.UserCanEdit || _input.UserCanDelete;
 
+            if (_input.GameBar != null && _input.GameBar.Days.Count > 0)
+                card.Append(new GameBar(_input.GameBar).RenderTag());
+
             if (hasCounts || hasActions)
             {
                 var bottomRow = new HtmlTag("div").AddClass("news-card-bottom-row");
@@ -452,6 +455,9 @@ namespace RotoMonsterUI
 
             bool hasCounts = _input.UserOwnCount.HasValue || (_input.UserFreeAgentCount.HasValue && _input.UserFreeAgentCount.Value != 0);
             bool hasActions = _input.UserCanEdit || _input.UserCanDelete;
+
+            if (_input.GameBar != null && _input.GameBar.Days.Count > 0)
+                card.Append(new GameBar(_input.GameBar).RenderTag());
 
             if (hasCounts || hasActions)
             {

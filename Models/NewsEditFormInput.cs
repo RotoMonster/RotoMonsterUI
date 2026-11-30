@@ -38,6 +38,7 @@ namespace RotoMonsterUI
         public bool UseNoJsDropdowns { get; set; }
 
         public NewsLevel NewsLevel { get; set; } = NewsLevel.Low;
+        public GameBarInput GameBar { get; set; }
 
         public List<string> StatusTypeOptions { get; set; } = new List<string>();
 

@@ -542,6 +542,7 @@ private HtmlTag RenderHeader()
                 NewsDetails = _input.NewsDetails,
                 IsUnofficial = _input.IsUnofficial,
                 NewsLevel = _input.NewsLevel,
+                GameBar = _input.GameBar,
                 StatusTypeOptions = _input.StatusTypeOptions,
                 StatusTypeTagOptions = _input.StatusTypeTagOptions,
                 NewsTags = _input.NewsTags,

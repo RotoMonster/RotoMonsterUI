@@ -75,6 +75,7 @@ namespace RotoMonsterUI
         public bool ShowMediumLevel { get; set; }
         public GameInput Game { get; set; }
         public bool ShowGameInCorner { get; set; }
+        public GameBarInput GameBar { get; set; }
         public double? OwnPercent { get; set; }
         public bool IsMyPlayer { get; set; }
 
