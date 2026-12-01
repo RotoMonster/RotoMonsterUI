@@ -11,6 +11,7 @@ namespace RotoMonsterUI
         public bool IsFinished { get; set; }
         public string Result { get; set; }
         public string ExtraHtml { get; set; }
+        public string BorderColor { get; set; }
     }
 
     public class GameBarInput

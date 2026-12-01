@@ -34,6 +34,13 @@ namespace RotoMonsterUI
                 if (!hasGame) cell.AddClass("game-bar-cell--empty");
                 if (hasGame && day.IsFinished) cell.AddClass("game-bar-cell--finished");
                 if (isCurrent) cell.AddClass("game-bar-cell--current");
+                if (!string.IsNullOrWhiteSpace(day.BorderColor))
+                {
+                    var bc = day.BorderColor.Trim();
+                    if (System.Text.RegularExpressions.Regex.IsMatch(bc, "^([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$")) bc = "#" + bc;
+                    cell.AddClass("game-bar-cell--bordered");
+                    cell.Attr("style", "border-color:" + bc + ";box-shadow:inset 0 0 0 1px " + bc + ";");
+                }
 
                 cell.Append(new HtmlTag("span").AddClass("game-bar-dow").Text(day.Date.ToString("ddd", CultureInfo.InvariantCulture)));
                 if (hasGame)

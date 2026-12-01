@@ -9368,3 +9368,4 @@ a.display-username-link:hover .display-username { text-decoration: underline; }
 .game-bar > .bm-tooltip-wrap > .game-bar-cell { height: 100%; justify-content: center; }
 .game-bar-cell--empty { padding: 4px 4px; }
 .game-bar .game-bar-cell.bm-tooltip-trigger { cursor: pointer; }
+.game-bar .game-bar-cell--current { border-color: transparent; }
