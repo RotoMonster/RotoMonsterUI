@@ -10,6 +10,7 @@ namespace RotoMonsterUI
         public bool IsAway { get; set; }
         public bool IsFinished { get; set; }
         public string Result { get; set; }
+        public string ExtraHtml { get; set; }
     }
 
     public class GameBarInput

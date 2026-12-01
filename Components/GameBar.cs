@@ -28,8 +28,9 @@ namespace RotoMonsterUI
             {
                 var hasGame = !string.IsNullOrEmpty(day.Opponent);
                 var isCurrent = _input.CurrentDate.HasValue && day.Date.Date == _input.CurrentDate.Value.Date;
+                var tipId = "gb-" + Guid.NewGuid().ToString("N");
 
-                var cell = new HtmlTag("span").AddClass("game-bar-cell");
+                var cell = new HtmlTag("span").AddClass("game-bar-cell").AddClass("bm-tooltip-trigger").Attr("data-bm-tooltip", tipId);
                 if (!hasGame) cell.AddClass("game-bar-cell--empty");
                 if (hasGame && day.IsFinished) cell.AddClass("game-bar-cell--finished");
                 if (isCurrent) cell.AddClass("game-bar-cell--current");
@@ -37,6 +38,8 @@ namespace RotoMonsterUI
                 cell.Append(new HtmlTag("span").AddClass("game-bar-dow").Text(day.Date.ToString("ddd", CultureInfo.InvariantCulture)));
                 if (hasGame)
                     cell.Append(new HtmlTag("span").AddClass("game-bar-opp").Text((day.IsAway ? "@ " : "vs ") + day.Opponent));
+                if (!string.IsNullOrEmpty(day.ExtraHtml))
+                    cell.Append(new HtmlTag("span").AddClass("game-bar-extra").AppendHtml(day.ExtraHtml));
 
                 var tip = day.Date.ToString("ddd, MMM d", CultureInfo.InvariantCulture);
                 if (hasGame)
@@ -49,7 +52,10 @@ namespace RotoMonsterUI
                     tip += " · no game";
                 }
 
-                bar.Append(CustomTooltip.Wrap(cell, tip, TooltipPlacement.Above));
+                var wrap = new HtmlTag("span").AddClass("bm-tooltip-wrap");
+                wrap.Append(cell);
+                wrap.Append(new HtmlTag("div").AddClass("bm-tooltip-content").Id(tipId).Attr("role", "tooltip").Text(tip));
+                bar.Append(wrap);
             }
 
             return bar;
