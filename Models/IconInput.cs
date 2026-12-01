@@ -112,7 +112,8 @@
         // Megaphone. Marks a message from the site managers.
         ManagerMessage,
 
-        MobileApp
+        MobileApp,
+        Today
 
     }
 
