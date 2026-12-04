@@ -65,6 +65,10 @@ namespace RotoMonsterUI
 
         public int? UserFreeAgentCount { get; set; }
 
+        public System.Collections.Generic.List<string> UserOwnLeagues { get; set; } = new System.Collections.Generic.List<string>();
+
+        public System.Collections.Generic.List<string> UserFreeAgentLeagues { get; set; } = new System.Collections.Generic.List<string>();
+
         public bool IsEditing { get; set; }
 
         public bool IsUnofficial { get; set; }

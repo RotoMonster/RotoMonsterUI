@@ -190,7 +190,7 @@ namespace RotoMonsterUI
                 card.Append(appliedTags);
 
             // ---- Counts + edit/delete actions on one row ----
-            bool hasCounts = _input.UserOwnCount.HasValue || _input.UserFreeAgentCount.HasValue;
+            bool hasCounts = CountValue(_input.UserOwnCount, _input.UserOwnLeagues).HasValue || CountValue(_input.UserFreeAgentCount, _input.UserFreeAgentLeagues).HasValue;
             bool hasActions = _input.UserCanEdit || _input.UserCanDelete;
 
             if (_input.GameBar != null && _input.GameBar.Days.Count > 0)
@@ -238,10 +238,12 @@ namespace RotoMonsterUI
                 if (hasCounts)
                 {
                     var countsRow = new HtmlTag("div").AddClass("news-card-counts");
-                    if (_input.UserOwnCount.HasValue)
-                        countsRow.AppendHtml($"yours {_input.UserOwnCount.Value}");
-                    if (_input.UserFreeAgentCount.HasValue)
-                        countsRow.AppendHtml($" fa {_input.UserFreeAgentCount.Value}");
+                    var ownPart = CountPart("yours", _input.UserOwnCount, _input.UserOwnLeagues);
+                    if (ownPart != null)
+                        countsRow.AppendHtml(ownPart);
+                    var faPart = CountPart("fa", _input.UserFreeAgentCount, _input.UserFreeAgentLeagues);
+                    if (faPart != null)
+                        countsRow.AppendHtml(" " + faPart);
                     bottomRow.Append(countsRow);
                 }
 
@@ -253,6 +255,34 @@ namespace RotoMonsterUI
                 card.Append(RenderEditForm());
 
             return card.ToString();
+        }
+
+        private static int? CountValue(int? count, System.Collections.Generic.List<string> leagues)
+        {
+            if (count.HasValue) return count;
+            var listed = 0;
+            if (leagues != null)
+                foreach (var league in leagues)
+                    if (!string.IsNullOrWhiteSpace(league)) listed++;
+            return listed > 0 ? (int?)listed : null;
+        }
+
+        private static string CountPart(string label, int? count, System.Collections.Generic.List<string> leagues)
+        {
+            var value = CountValue(count, leagues);
+            if (!value.HasValue) return null;
+
+            var text = label + " " + value.Value;
+            var names = new System.Collections.Generic.List<string>();
+            if (leagues != null)
+                foreach (var league in leagues)
+                    if (!string.IsNullOrWhiteSpace(league)) names.Add(System.Net.WebUtility.HtmlEncode(league.Trim()));
+
+            if (names.Count == 0)
+                return System.Net.WebUtility.HtmlEncode(text);
+
+            var trigger = new HtmlTag("span").AddClass("news-card-count-leagues").Text(text).ToString();
+            return new CustomTooltip(trigger, string.Join("<br>", names)).Render();
         }
 
         private static string FirstLetter(string text)
@@ -453,7 +483,7 @@ namespace RotoMonsterUI
                     card.Append(testTags);
             }
 
-            bool hasCounts = _input.UserOwnCount.HasValue || (_input.UserFreeAgentCount.HasValue && _input.UserFreeAgentCount.Value != 0);
+            bool hasCounts = CountValue(_input.UserOwnCount, _input.UserOwnLeagues).HasValue || (CountValue(_input.UserFreeAgentCount, _input.UserFreeAgentLeagues) ?? 0) != 0;
             bool hasActions = _input.UserCanEdit || _input.UserCanDelete;
 
             if (_input.GameBar != null && _input.GameBar.Days.Count > 0)
@@ -498,10 +528,11 @@ namespace RotoMonsterUI
                 {
                     var countsRow = new HtmlTag("div").AddClass("news-card-counts");
                     var countParts = new List<string>();
-                    if (_input.UserOwnCount.HasValue)
-                        countParts.Add($"own {_input.UserOwnCount.Value}");
-                    if (_input.UserFreeAgentCount.HasValue && _input.UserFreeAgentCount.Value != 0)
-                        countParts.Add($"fa {_input.UserFreeAgentCount.Value}");
+                    var ownPart = CountPart("own", _input.UserOwnCount, _input.UserOwnLeagues);
+                    if (ownPart != null)
+                        countParts.Add(ownPart);
+                    if ((CountValue(_input.UserFreeAgentCount, _input.UserFreeAgentLeagues) ?? 0) != 0)
+                        countParts.Add(CountPart("fa", _input.UserFreeAgentCount, _input.UserFreeAgentLeagues));
                     countsRow.AppendHtml(string.Join(" &middot; ", countParts));
                     bottomRow.Append(countsRow);
                 }
