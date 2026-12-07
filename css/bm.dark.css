@@ -9496,3 +9496,4 @@ a.display-username-link:hover .display-username { text-decoration: underline; }
 .game-bar-cell--empty { padding: 4px 4px; }
 .game-bar .game-bar-cell.bm-tooltip-trigger { cursor: pointer; }
 .game-bar .game-bar-cell--current { border-color: transparent; }
+.news-card-source-text, .news-card-test-source-text { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; opacity: 0.6; white-space: nowrap; }

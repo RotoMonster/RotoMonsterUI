@@ -125,6 +125,8 @@ namespace RotoMonsterUI
                 sourceLink.AppendHtml(new Icon(new IconInput { Type = IconType.ExternalLink, Size = 14 }).Render());
                 headerRight.Append(sourceLink);
             }
+            else if (!string.IsNullOrEmpty(_input.Source))
+                headerRight.Append(new HtmlTag("span").AddClass("news-card-source-text").Text(_input.Source));
 
             if (_input.TimeSinceCreated.HasValue)
                 headerRight.AppendHtml(new TimeSince(_input.TimeSinceCreated.Value).Render());
@@ -422,6 +424,8 @@ namespace RotoMonsterUI
                 sourceLink.AppendHtml(new Icon(new IconInput { Type = IconType.ExternalLink, Size = 18, Color = "currentColor" }).Render());
                 headerLeft.Append(sourceLink);
             }
+            else if (!string.IsNullOrEmpty(_input.Source))
+                headerLeft.Append(new HtmlTag("span").AddClass("news-card-test-source-text").Text(_input.Source));
 
             if (_input.TimeSinceCreated.HasValue)
             {

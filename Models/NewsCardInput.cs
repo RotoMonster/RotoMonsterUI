@@ -75,6 +75,8 @@ namespace RotoMonsterUI
 
         public string SourceURL { get; set; }
 
+        public string Source { get; set; }
+
         public NewsLevel NewsLevel { get; set; } = NewsLevel.Low;
         public bool ShowMediumLevel { get; set; }
         public GameInput Game { get; set; }
