@@ -43,7 +43,7 @@ namespace RotoMonsterUI
                 }
 
                 cell.Append(new HtmlTag("span").AddClass("game-bar-dow").Text(day.Date.ToString("ddd", CultureInfo.InvariantCulture)));
-                if (hasGame)
+                if (hasGame && _input.ShowOpponent)
                     cell.Append(new HtmlTag("span").AddClass("game-bar-opp").Text((day.IsAway ? "@ " : "vs ") + day.Opponent));
                 if (!string.IsNullOrEmpty(day.ExtraHtml))
                     cell.Append(new HtmlTag("span").AddClass("game-bar-extra").AppendHtml(day.ExtraHtml));

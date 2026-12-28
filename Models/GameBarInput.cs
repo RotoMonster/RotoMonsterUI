@@ -18,5 +18,6 @@ namespace RotoMonsterUI
     {
         public List<GameBarDay> Days { get; set; } = new List<GameBarDay>();
         public DateTime? CurrentDate { get; set; }
+        public bool ShowOpponent { get; set; } = true;
     }
 }
